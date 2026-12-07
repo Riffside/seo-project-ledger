@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ابزار ریف‌ساید برای مدیریت مرحله‌ای پروژهٔ سئو، نقشهٔ سایت، مدارک و پرامپت‌های اجرایی.">
+  <title>پروندهٔ سئو | ریف‌ساید</title>
+  <link rel="icon" href="assets/riffside-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="prompts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">رفتن به پرونده</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="خانهٔ پروندهٔ سئو ریف‌ساید">
+        <img src="assets/riffside-mark.svg" width="36" height="36" alt="">
+        <span>پروندهٔ سئو <small>ریف‌ساید</small></span>
+      </a>
+      <div class="actions">
+        <button id="theme" type="button" aria-pressed="false">حالت تیره</button>
+        <button id="import" type="button">ورود پرونده</button>
+        <button id="new" type="button" class="primary">پروژهٔ جدید</button>
+        <input id="project-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="workspace">
+    <section class="project" aria-labelledby="project-title">
+      <div>
+        <label for="project-list">پروژهٔ فعال</label>
+        <select id="project-list"></select>
+        <h1 id="project-title" dir="auto"></h1>
+        <p id="project-description"></p>
+        <div id="progress"></div>
+      </div>
+      <div class="actions project-actions">
+        <button id="edit-project" type="button">مشخصات پروژه</button>
+        <button id="export" type="button">دریافت خروجی</button>
+      </div>
+    </section>
+    <nav id="views" class="views" aria-label="بخش‌های پرونده">
+      <a href="#evidence" data-view="evidence">فهرست مدارک نخست</a>
+      <a href="#decisions" data-view="decisions">دفتر ثبت تصمیمات</a>
+      <a href="#map" data-view="map">نقشهٔ زنده</a>
+      <a href="#prompts" data-view="prompts">پرامپت‌های آماده</a>
+    </nav>
+    <div class="layout">
+      <aside class="stage-rail" aria-labelledby="stages-title">
+        <div class="heading-row">
+          <h2 id="stages-title">مراحل پروژه</h2>
+          <button id="add-stage" type="button">مرحلهٔ جدید</button>
+        </div>
+        <ol id="stage-list"></ol>
+      </aside>
+      <section id="panel" class="panel" aria-labelledby="panel-title"></section>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <footer>ذخیرهٔ پرونده در مرورگر همین دستگاه <span aria-hidden="true">/</span> <a href="https://github.com/Riffside/seo-project-ledger">مخزن روی گیت‌هاب</a></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <div class="heading-row"><h2 id="editor-title"></h2><button id="cancel" type="button">بستن</button></div>
+      <div id="fields"></div>
+      <p id="editor-error" role="alert" hidden></p>
+      <button class="primary" type="submit">ذخیره</button>
+    </form>
+  </dialog>
+  <noscript>برای باز کردن پرونده، جاوااسکریپت مرورگر را فعال کنید.</noscript>
+</body>
+</html>
