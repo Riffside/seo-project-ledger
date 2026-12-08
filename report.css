@@ -1,0 +1,130 @@
+.report-shell {
+  max-inline-size: 1220px;
+  padding-inline: clamp(14px, 4vw, 48px);
+  margin-inline: auto;
+}
+.report-home, .report-nav a {
+  display: block;
+  padding-block: 4px;
+}
+.report-intro {
+  padding-block: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 36px);
+  border-block-end: 1px solid var(--border);
+}
+.report-intro h1 {
+  max-inline-size: 30ch;
+  font-size: clamp(27px, 4.7vw, 54px);
+  margin-block: 8px 14px;
+}
+.report-intro p {
+  max-inline-size: 74ch;
+  color: var(--muted);
+}
+.report-intro .report-kicker {
+  color: var(--accent);
+  font-weight: bold;
+}
+.report-layout {
+  display: grid;
+  grid-template-columns: minmax(205px, 245px) minmax(0, 1fr);
+  gap: clamp(14px, 3.2vw, 38px);
+  align-items: start;
+  padding-block-start: 24px;
+}
+.report-nav {
+  position: sticky;
+  inset-block-start: 16px;
+  max-block-size: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px;
+}
+.report-nav p {
+  font-weight: bold;
+}
+.report-nav ol {
+  margin: 8px 0 0;
+  padding-inline-start: 20px;
+}
+.report-body {
+  min-inline-size: 0;
+  background: var(--surface);
+  padding-inline: clamp(14px, 3vw, 30px);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.report-body section {
+  scroll-margin-block-start: 12px;
+  padding-block: 22px;
+}
+.report-body section + section {
+  border-block-start: 1px solid var(--border);
+}
+.report-body h2 {
+  margin-block-end: 10px;
+}
+.report-body p + p, .service-list dd + dt {
+  margin-block-start: 10px;
+}
+.architecture-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 8px;
+  list-style: none;
+  margin-block: 14px;
+  padding: 0;
+}
+.architecture-list li {
+  background: var(--raised);
+  border-inline-start: 3px solid var(--button);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.architecture-list span {
+  display: block;
+  color: var(--muted);
+}
+.service-list {
+  margin: 0;
+}
+.service-list dt {
+  font-weight: bold;
+}
+.service-list dd {
+  margin: 0;
+}
+.report-table {
+  margin-block: 12px;
+  overflow-x: auto;
+}
+.report-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.report-table th, .report-table td {
+  border: 1px solid var(--border);
+  padding: 7px 9px;
+  text-align: start;
+  vertical-align: top;
+}
+.report-table thead {
+  background: var(--raised);
+}
+@media (max-width: 760px) {
+  .report-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report-nav {
+    position: static;
+    max-block-size: none;
+  }
+  .report-nav ol {
+    columns: 2 auto;
+    column-gap: 22px;
+  }
+  .report-nav li {
+    break-inside: avoid;
+  }
+}
